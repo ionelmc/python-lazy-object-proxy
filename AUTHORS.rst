@@ -15,3 +15,4 @@ Authors
 * Steve Kowalik - https://github.com/s-t-e-v-e-n-k
 * Nikhil Dabas - https://github.com/ndabas
 * hassan - https://github.com/h55n
+* Shaowei Chen - https://github.com/123qeew

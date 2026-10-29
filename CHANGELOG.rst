@@ -2,10 +2,11 @@
 Changelog
 =========
 
-
 Unreleased
 ----------
 
+* Forward ``next()`` to wrapped iterators in the C and simple Python implementations,
+  matching the slots implementation and preserving generator return values.
 * Preserve the wrapped object and propagate errors when an in-place bitwise OR
   fails in the C extension.
 
