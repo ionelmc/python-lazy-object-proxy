@@ -2,7 +2,7 @@
 Changelog
 =========
 
-1.13.1 (2026-12-07)
+1.13.1 (2026-12-08)
 -------------------
 
 * Forward ``next()`` to wrapped iterators in the C and simple Python implementations,
