@@ -23,7 +23,7 @@ except Exception:
     import traceback
 
     traceback.print_exc()
-    version = release = '1.13.0'
+    version = release = '1.13.1'
 
 pygments_style = 'trac'
 templates_path = ['.']
