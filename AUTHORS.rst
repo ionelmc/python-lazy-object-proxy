@@ -14,4 +14,6 @@ Authors
 * ac1982 - https://github.com/ac1982
 * Steve Kowalik - https://github.com/s-t-e-v-e-n-k
 * Nikhil Dabas - https://github.com/ndabas
+* hassan - https://github.com/h55n
+* Shaowei Chen - https://github.com/123qeew
 * jwalith4418-Mj - https://github.com/jwalith4418-Mj

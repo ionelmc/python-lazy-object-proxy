@@ -8,6 +8,15 @@ Unreleased
 * Complete support for inheriting from proxied classes in the C and slots implementations,
   matching the simple implementation added in #82.
 
+1.13.1 (2026-12-07)
+-------------------
+
+* Forward ``next()`` to wrapped iterators in the C and simple Python implementations,
+  matching the slots implementation and preserving generator return values.
+  Contributed by Shaowei Chen in `#101 <https://github.com/ionelmc/python-lazy-object-proxy/pull/101>`_.
+* Preserve the wrapped object and propagate errors when an in-place bitwise OR
+  fails in the C extension.
+  Contributed by hassan in `#103 <https://github.com/ionelmc/python-lazy-object-proxy/pull/103>`_.
 
 1.13.0 (2026-10-17)
 -------------------

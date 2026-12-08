@@ -861,6 +861,40 @@ def test_iter_builtin(lop):
     pytest.raises(TypeError, iter, lop.Proxy(lambda: 1))
 
 
+def test_next_builtin(lop):
+    calls = []
+
+    def factory():
+        calls.append(True)
+        return iter([1, 2])
+
+    wrapper = lop.Proxy(factory)
+    assert calls == []
+    assert next(wrapper) == 1
+    assert next(wrapper) == 2
+    with pytest.raises(StopIteration):
+        next(wrapper)
+    assert next(wrapper, 'finished') == 'finished'
+    assert calls == [True]
+
+
+def test_next_generator_return(lop):
+    def generator():
+        yield 1
+        return 'finished'
+
+    wrapper = lop.Proxy(generator)
+    assert next(wrapper) == 1
+    with pytest.raises(StopIteration) as excinfo:
+        next(wrapper)
+    assert excinfo.value.value == 'finished'
+
+
+def test_next_non_iterator(lop):
+    with pytest.raises(TypeError, match='not an iterator'):
+        next(lop.Proxy(lambda: [1, 2]))
+
+
 def test_context_manager(lop):
     class Class:
         def __enter__(self):
@@ -1355,6 +1389,46 @@ def test_ior(lop):
 
     if lop.kind != 'simple':
         assert type(value) is lop.Proxy
+
+
+@pytest.mark.parametrize('wrapped_rhs', [False, True])
+def test_ior_reflected_error(lop, wrapped_rhs):
+    class Operand:
+        def __ror__(self, other):
+            raise RuntimeError('in-place or failed')
+
+    calls = []
+
+    def factory():
+        calls.append(None)
+        return {1}
+
+    value = lop.Proxy(factory)
+    original = value.__wrapped__
+    other = Operand()
+    if wrapped_rhs:
+        other = lop.Proxy(lambda: Operand())
+
+    with pytest.raises(RuntimeError, match='in-place or failed'):
+        value |= other
+
+    assert value.__wrapped__ is original
+    assert calls == [None]
+    proxy = value
+    value |= {2}
+    assert value == {1, 2}
+    assert proxy.__wrapped__ is original
+    assert calls == [None]
+
+
+def test_ior_type_error(lop):
+    original = {1}
+    value = lop.Proxy(lambda: original)
+    with pytest.raises(TypeError):
+        value |= object()
+    assert value.__wrapped__ is original
+    value |= {2}
+    assert value == {1, 2}
 
 
 def test_neg(lop):
