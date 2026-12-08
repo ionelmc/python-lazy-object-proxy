@@ -101,9 +101,7 @@ def test_class_base_factory_error(lop):
 
     proxy = lop.Proxy(factory)
     with pytest.raises(RuntimeError) as excinfo:
-
-        class Derived(proxy):
-            pass
+        types.new_class('Derived', (proxy,))
 
     assert excinfo.value is error
     assert not proxy.__resolved__
